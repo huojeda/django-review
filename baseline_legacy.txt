@@ -1,0 +1,9 @@
+Django==1.11.29
+django-generic-positions==0.2.3
+django-hvad==1.8.0
+django-libs==2.0.3
+django-user-media==1.2.5
+easy-thumbnails==2.6
+Pillow==6.2.2
+pytz==2026.2
+simplejson

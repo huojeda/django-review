@@ -127,5 +127,5 @@ class ReviewDeleteView(ReviewViewMixin, ReviewUpdateMixin, DeleteView):
     """View to delete a ``Review`` instance."""
     def get_success_url(self):
         if getattr(settings, 'REVIEW_DELETION_SUCCESS_URL', False):
-                return reverse(settings.REVIEW_DELETION_SUCCESS_URL)
+            return reverse(settings.REVIEW_DELETION_SUCCESS_URL)
         return '/'
