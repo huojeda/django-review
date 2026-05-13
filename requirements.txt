@@ -1,5 +1,5 @@
 django
 django-user-media
-django-hvad
+django-parler
 Pillow
 django-libs

@@ -26,10 +26,9 @@ Add ``review`` to your ``INSTALLED_APPS``
 
     INSTALLED_APPS = (
         ...,
-        'hvad',
+        'parler',
         'review',
         'user_media',
-        'generic_positions',
     )
 
 Add the ``review`` URLs to your ``urls.py``
@@ -38,7 +37,7 @@ Add the ``review`` URLs to your ``urls.py``
 
     urlpatterns = patterns('',
         ...
-        url(r'^review/', include('review.urls')),
+        re_path(r'^review/', include('review.urls')),
     )
 
 Don't forget to migrate your database
@@ -247,7 +246,7 @@ like follows
 
 .. code-block:: python
 
-    REVIEW_UPDATE_SUCCESS_URL = lambda review: review.reviewed_item.get_absolute_url()
+    REVIEW_UPDATE_SUCCESS_URL = lambda review: review.reviewed_item.get_absolute_re_path()
 
 
 

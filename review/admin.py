@@ -1,8 +1,8 @@
 """Admin classes for the review app."""
 from django.contrib import admin
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
-from hvad.admin import TranslatableAdmin
+from parler.admin import TranslatableAdmin
 
 from . import models
 

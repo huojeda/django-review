@@ -1,20 +1,24 @@
 """URLs for the review app."""
-from django.conf.urls import url
+from django.urls import re_path
 
 from . import views
 
 
 urlpatterns = [
-    url(r'^(?P<pk>\d+)/delete/$',
+    re_path(
+        r'^(?P<pk>\d+)/delete/$',
         views.ReviewDeleteView.as_view(),
         name='review_delete'),
-    url(r'^(?P<pk>\d+)/update/$',
+    re_path(
+        r'^(?P<pk>\d+)/update/$',
         views.ReviewUpdateView.as_view(),
         name='review_update'),
-    url(r'^(?P<pk>\d+)/$',
+    re_path(
+        r'^(?P<pk>\d+)/$',
         views.ReviewDetailView.as_view(),
         name='review_detail'),
-    url(r'^(?P<content_type>[-\w]+)/(?P<object_id>\d+)/create/$',
+    re_path(
+        r'^(?P<content_type>[-\w]+)/(?P<object_id>\d+)/create/$',
         views.ReviewCreateView.as_view(),
         name='review_create'),
 ]

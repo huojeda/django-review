@@ -4,10 +4,9 @@ from django.contrib.contenttypes import fields
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
 from django.utils import timezone
-from django.utils.encoding import python_2_unicode_compatible
-from django.utils.translation import ugettext, ugettext_lazy as _
+from django.utils.translation import gettext, gettext_lazy as _
 
-from hvad.models import TranslatableModel, TranslatedFields
+from parler.models import TranslatableModel, TranslatedFields
 
 DEFAULT_CHOICES = (
     ('5', '5'),
@@ -18,7 +17,6 @@ DEFAULT_CHOICES = (
 )
 
 
-@python_2_unicode_compatible
 class Review(models.Model):
     """
     Represents a user review, which includes free text and images.
@@ -99,7 +97,7 @@ class Review(models.Model):
         """Returns the user who wrote this review or ``Anonymous``."""
         if self.user:
             return self.user.email
-        return ugettext('Anonymous')
+        return gettext('Anonymous')
 
     def get_averages(self, max_value=None):
         """
@@ -201,8 +199,11 @@ class Review(models.Model):
                 return False
         return True
 
+    def get_absolute_url(self):
+        from django.urls import reverse
+        return reverse('review_detail', kwargs={'pk': self.pk})
 
-@python_2_unicode_compatible
+
 class ReviewExtraInfo(models.Model):
     """
     Model to add any extra information to a review.
@@ -246,7 +247,6 @@ class ReviewExtraInfo(models.Model):
         return '{0} - {1}'.format(self.review, self.type)
 
 
-@python_2_unicode_compatible
 class RatingCategory(TranslatableModel):
     """
     Represents a rating category.
@@ -308,7 +308,6 @@ class RatingCategory(TranslatableModel):
         return int(list(self.get_choices())[0][0])
 
 
-@python_2_unicode_compatible
 class RatingCategoryChoice(TranslatableModel):
     """
     Defines an optional choice for a `RatingCategory`.
@@ -350,7 +349,6 @@ class RatingCategoryChoice(TranslatableModel):
         ordering = ('-value', )
 
 
-@python_2_unicode_compatible
 class Rating(models.Model):
     """
     Represents a rating for one rating category.

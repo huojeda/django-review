@@ -1,6 +1,5 @@
 """Views for the review app."""
 import importlib
-
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.contrib.contenttypes.models import ContentType
@@ -9,7 +8,6 @@ from django.db.models import ObjectDoesNotExist
 from django.http import Http404, HttpResponseRedirect
 from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, UpdateView
-
 from .forms import ReviewForm
 from .models import Review
 
@@ -44,7 +42,7 @@ class ReviewViewMixin(object):
             kwargs.update({'user': self.request.user})
         return kwargs
 
-    def get_success_url(self):
+    def get_success_re_path(self):
         success_url = getattr(settings, 'REVIEW_UPDATE_SUCCESS_URL', None)
         if success_url is not None:
             if callable(success_url):
@@ -112,6 +110,18 @@ class ReviewCreateView(ReviewViewMixin, CreateView):
                 raise Http404
         return super(ReviewCreateView, self).dispatch(request, *args, **kwargs)
 
+    def get_success_url(self):
+        from django.conf import settings
+        from django.urls import reverse
+
+        # 1. Revisar si hay una URL personalizada en las configuraciones
+        custom_url = getattr(settings, 'REVIEW_UPDATE_SUCCESS_URL', None)
+        if custom_url:
+            return reverse(custom_url)
+
+        # 2. Si no la hay, hacer lo normal (ir al detalle de la reseña)
+        return super().get_success_url()
+
 
 class ReviewDetailView(DetailView):
     """View to display a ``Review`` instance."""
@@ -124,8 +134,28 @@ class ReviewUpdateView(ReviewViewMixin, ReviewUpdateMixin, UpdateView):
 
 
 class ReviewDeleteView(ReviewViewMixin, ReviewUpdateMixin, DeleteView):
-    """View to delete a ``Review`` instance."""
     def get_success_url(self):
+        from django.conf import settings
+        from django.urls import reverse
+
+        # 1. ¿El botón traía un destino oculto (parámetro 'next')?
+        next_url = self.request.POST.get('next')
+        if not next_url:
+            next_url = self.request.GET.get('next')
+
+        if next_url:
+            return next_url
+
+        # 2. ¿Existe una configuración secreta de BORRADO en los settings?
+        custom_url = getattr(settings, 'REVIEW_DELETION_SUCCESS_URL', None)
+        if custom_url:
+            return reverse(custom_url)
+
+        # 3. Si nadie dice a dónde ir, el destino por defecto es la raíz
+        return '/'
+
+    """View to delete a ``Review`` instance."""
+    def get_success_re_path(self):
         if getattr(settings, 'REVIEW_DELETION_SUCCESS_URL', False):
             return reverse(settings.REVIEW_DELETION_SUCCESS_URL)
         return '/'

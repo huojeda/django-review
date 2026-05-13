@@ -37,6 +37,7 @@ TEMPLATES = [{
             'django.template.context_processors.request',
             'django.template.context_processors.media',
             'django.template.context_processors.static',
+            'django.contrib.messages.context_processors.messages',
         )
     }
 }]
@@ -51,9 +52,8 @@ EXTERNAL_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
     'django.contrib.sites',
-    'generic_positions',
-    'hvad',
-    'user_media',
+    'parler',
+    # 'user_media',
     'easy_thumbnails',
 ]
 
@@ -66,7 +66,7 @@ INSTALLED_APPS = EXTERNAL_APPS + INTERNAL_APPS
 
 SECRET_KEY = 'foobar'
 
-MIDDLEWARE_CLASSES = (
+MIDDLEWARE = (
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',

@@ -67,7 +67,7 @@ setup(
         'django',
         'django-user-media>=1.2.1',
         'django-generic-positions>=0.2',
-        'django-hvad',
+        'django-parler',
         'easy-thumbnails',
         'simplejson',
     ],
