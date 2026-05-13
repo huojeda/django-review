@@ -114,7 +114,7 @@
 
 === 1.0 ===
 
-- BACKWARDS INCOMPATIBLE: Moved from simpletranslation to hvad
+- BACKWARDS INCOMPATIBLE: Moved from simpletranslation to parler
 
 === 0.4 ===
 

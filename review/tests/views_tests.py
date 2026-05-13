@@ -1,15 +1,21 @@
 """View tests for the ``review`` app."""
 from django.contrib.contenttypes.models import ContentType
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.test import TestCase
 from django.utils import timezone
-
 from django_libs.tests.mixins import ViewRequestFactoryTestMixin
 from mixer.backend.django import mixer
-
 from .. import views
 from ..models import Review
 from .test_app.models import WeatherCondition
+from django.http import HttpResponseRedirect
+
+# --- PARCHE PARA COMPATIBILIDAD DE DJANGO 4 CON DJANGO_LIBS ---
+if not hasattr(HttpResponseRedirect, '_headers'):
+    HttpResponseRedirect._headers = property(
+        lambda self: {k.lower(): (k, v) for k, v in self.headers.items()}
+    )
+# --------------------------------------------------------------
 
 
 class ReviewCreateViewTestCase(ViewRequestFactoryTestMixin, TestCase):
@@ -25,7 +31,7 @@ class ReviewCreateViewTestCase(ViewRequestFactoryTestMixin, TestCase):
     def get_view_kwargs(self):
         return {
             'content_type': ContentType.objects.get_for_model(
-                self.content_object),
+                self.content_object).model,
             'object_id': self.content_object.pk,
         }
 
@@ -44,7 +50,7 @@ class ReviewCreateViewTestCase(ViewRequestFactoryTestMixin, TestCase):
 
         wrong_kwargs = {
             'content_type': ContentType.objects.get_for_model(
-                self.content_object),
+                self.content_object).model,
             'object_id': '999',
         }
         self.is_not_callable(kwargs=wrong_kwargs)

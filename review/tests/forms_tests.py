@@ -77,7 +77,7 @@ class ReviewFormTestCase(TestCase):
 
         """
         Disabled.
-        Find a way to let hvad work with mixer.
+        Find a way to let parler work with mixer.
 
         form = ReviewForm(reviewed_item=self.content_object)
         self.assertTrue(form, msg=('Form has been initiated.'))
