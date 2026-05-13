@@ -1,0 +1,8 @@
+Django>=2.2,<3.0
+django-generic-positions
+django-hvad
+django-libs
+easy-thumbnails==2.6
+Pillow==6.2.2
+pytz==2026.2
+simplejson

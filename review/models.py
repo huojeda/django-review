@@ -39,12 +39,13 @@ class Review(models.Model):
 
     """
     # GFK 'reviewed_item'
-    content_type = models.ForeignKey(ContentType)
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
     object_id = models.PositiveIntegerField()
     reviewed_item = fields.GenericForeignKey('content_type', 'object_id')
 
     user = models.ForeignKey(
         getattr(settings, 'AUTH_USER_MODEL', 'auth.User'),
+        on_delete=models.CASCADE,
         verbose_name=_('User'),
         blank=True, null=True,
     )
@@ -55,9 +56,9 @@ class Review(models.Model):
         blank=True,
     )
 
-    images = fields.GenericRelation(
-        'user_media.UserMediaImage',
-    )
+    # images = fields.GenericRelation(
+    #    'user_media.UserMediaImage',
+    # )
 
     language = models.CharField(
         max_length=5,
@@ -78,6 +79,7 @@ class Review(models.Model):
     # GFK 'extra_item'
     extra_content_type = models.ForeignKey(
         ContentType,
+        on_delete=models.CASCADE,
         related_name='reviews_attached',
         null=True, blank=True,
     )
@@ -228,11 +230,12 @@ class ReviewExtraInfo(models.Model):
 
     review = models.ForeignKey(
         'review.Review',
+        on_delete=models.CASCADE,
         verbose_name=_('Review'),
     )
 
     # GFK 'content_object'
-    content_type = models.ForeignKey(ContentType)
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
     object_id = models.PositiveIntegerField()
     content_object = fields.GenericForeignKey('content_type', 'object_id')
 
@@ -321,6 +324,7 @@ class RatingCategoryChoice(TranslatableModel):
     """
     ratingcategory = models.ForeignKey(
         RatingCategory,
+        on_delete=models.CASCADE,
         verbose_name=_('Rating category'),
         related_name='choices',
     )
@@ -367,12 +371,14 @@ class Rating(models.Model):
 
     review = models.ForeignKey(
         'review.Review',
+        on_delete=models.CASCADE,
         verbose_name=_('Review'),
         related_name='ratings',
     )
 
     category = models.ForeignKey(
         'review.RatingCategory',
+        on_delete=models.CASCADE,
         verbose_name=_('Category'),
     )
 
